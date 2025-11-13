@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Religious Articles - al.istifham</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .instagram-link {
+            display: inline-block;
+            margin-top: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .instagram-link:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        nav {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        nav button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+        nav button:hover {
+            background: #764ba2;
+        }
+        nav button.active {
+            background: #764ba2;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .view {
+            display: none;
+        }
+        .view.active {
+            display: block;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+        .category-card h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        .category-card p {
+            color: #666;
+            font-size: 0.95em;
+        }
+        .subcategories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .subcategory-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+        .subcategory-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            border-left-color: #764ba2;
+        }
+        .subcategory-card h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        .subcategory-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .back-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            transition: background 0.3s;
+        }
+        .back-button:hover {
+            background: #764ba2;
+        }
+        .article-content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .article-content h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .article-content h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        .article-content p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .quote-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-style: italic;
+            color: #555;
+        }
+        .reference {
+            background: #e8eaf6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+            color: #333;
+        }
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 15px;">
+            <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="fill: white;">
+                <!-- Question mark with Arabic script -->
+                <path d="M 50 15 C 65 15 75 25 75 40 C 75 50 68 58 60 62 L 60 70 C 60 73 58 75 55 75 C 52 75 50 73 50 70 L 50 65 C 35 63 25 52 25 40 C 25 25 35 15 50 15 Z M 50 85 C 53 85 55 87 55 90 C 55 93 53 95 50 95 C 47 95 45 93 45 90 C 45 87 47 85 50 85 Z" stroke="white" stroke-width="2" fill="none"/>
+                <!-- Arabic text overlay -->
+                <text x="50" y="45" font-size="30" font-family="Arial" text-anchor="middle" fill="white" font-weight="bold">؟</text>
+            </svg>
+            <div>
+                <h1>Al-Istifham</h1>
+                <p style="font-size: 0.9em;">Religious Articles & Analysis</p>
+            </div>
+        </div>
+        <p>Exploring Faith, Theology, and Spiritual Traditions</p>
+        <a href="https://www.instagram.com/al.istifham/" target="_blank" class="instagram-link">📱 Follow on Instagram @al.istifham</a>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="showView('home')">Home</button>
+        <button class="nav-btn" onclick="showView('islam')">Islam</button>
+        <button class="nav-btn" onclick="showView('israel')">Israel</button>
+        <button class="nav-btn" onclick="showView('abrahamic')">Abrahamic Traditions</button>
+        <button class="nav-btn" onclick="showView('future')">Future of Religions</button>
+    </nav>
+
+    <div class="container">
+        <!-- HOME VIEW -->
+        <div id="home" class="view active">
+            <h2 style="margin-bottom: 30px; color: #667eea;">Welcome to Religious Articles</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="showView('islam')">
+                    <h3>🕌 Islam</h3>
+                    <p>Explore Islamic theology, Quranic insights, and Islamic history</p>
+                </div>
+                <div class="category-card" onclick="showView('israel')">
+                    <h3>🕯️ Israel</h3>
+                    <p>Jewish traditions, Torah studies, and historical significance</p>
+                </div>
+                <div class="category-card" onclick="showView('abrahamic')">
+                    <h3>✡️ Abrahamic Traditions</h3>
+                    <p>Connections between Islam, Christianity, and Judaism</p>
+                </div>
+                <div class="category-card" onclick="showView('future')">
+                    <h3>🌍 Future of Religions</h3>
+                    <p>Prophecies, end times, and the future of faith</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ISLAM VIEW -->
+        <div id="islam" class="view">
+            <button class="back-button" onclick="showView('home')">← Back to Home</button>
+            <h2 style="color: #667eea; margin-bottom: 20px;">Islam</h2>
+            <div class="subcategories">
+                <div class="subcategory-card" onclick="showView('islam-quran')">
+                    <h4>Quranic Insights</h4>
+                    <p>Deep analysis of Quranic verses and their meanings</p>
+                </div>
+                <div class="subcategory-card" onclick="showView('islam-theology')">
+                    <h4>Islamic Theology</h4>
+                    <p>Understanding Islamic beliefs and doctrine</p>
+                </div>
+                <div class="subcategory-card" onclick="showView('islam-history')">
+                    <h4>Islamic History</h4>
+                    <p>Historical events and their significance in Islam</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ISRAEL VIEW -->
+        <div id="israel" class="view">
+            <button class="back-button" onclick="showView('home')">← Back to Home</button>
+            <h2 style="color: #667eea; margin-bottom: 20px;">Israel</h2>
+            <div class="subcategories">
+                <div class="subcategory-card" onclick="showView('israel-torah')">
+                    <h4>Torah Studies</h4>
+                    <p>Exploring Jewish scripture and interpretation</p>
+                </div>
+                <div class="subcategory-card" onclick="showView('israel-tradition')">
+                    <h4>Jewish Traditions</h4>
+                    <p>Customs, practices, and cultural heritage</p>
+                </div>
+                <div class="subcategory-card" onclick="showView('israel-history')">
+                    <h4>Historical Significance</h4>
+                    <p>Important events and their religious meaning</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABRAHAMIC TRADITIONS VIEW -->
+        <div id="abrahamic" class="view">
+            <button class="back-button" onclick="showView('home')">← Back to Home</button>
+            <h2 style="color: #667eea; margin-bottom: 20px;">Abrahamic Traditions</h2>
+            <div class="subcategories">
+                <div class="subcategory-card" onclick="showView('abrahamic-connections')">
+                    <h4>Shared Beliefs</h4>
+                    <p>Common ground between the three major faiths</p>
+                </div>
+                <div class="subcategory-card" onclick="showView('abrahamic-prophecies')">
+                    <h4>Prophecies & Fulfillment</h4>
+                    <p>Cross-religious prophecies and their interpretations</p>
+                </div>
+                <div class="subcategory-card" onclick="showView('abrahamic-figures')">
+                    <h4>Prophetic Figures</h4>
+                    <p>Abraham, Moses, Jesus, and Muhammad</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FUTURE OF RELIGIONS VIEW -->
+        <div id="future" class="view">
+            <button class="back-button" onclick="showView('home')">← Back to Home</button>
+            <h2 style="color: #667eea; margin-bottom: 20px;">Future of Abrahamic Religions</h2>
+            <div class="subcategories">
+                <div class="subcategory-card" onclick="showView('future-endtimes')">
+                    <h4>End Times Prophecies</h4>
+                    <p>Biblical and Quranic prophecies about the end times</p>
+                </div>
+                <div class="subcategory-card" onclick="showView('future-unity')">
+                    <h4>Religious Unity</h4>
+                    <p>Paths toward interfaith understanding</p>
+                </div>
+                <div class="subcategory-card" onclick="showView('future-messianic')">
+                    <h4>Messianic Expectations</h4>
+                    <p>The awaited saviors in different traditions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ARTICLE: Elijah Prophecy (under Abrahamic Prophecies) -->
+        <div id="abrahamic-prophecies" class="view">
+            <button class="back-button" onclick="showView('abrahamic')">← Back to Abrahamic Traditions</button>
+            <div class="article-content">
+                <h2>Prophecy About Elijah Coming Back</h2>
+                
+                <h3>Introduction</h3>
+                <p>
+                    The prophecy of Elijah's return is one of the most significant predictions in biblical literature. Found primarily in the Book of Malachi, the last book of the Torah, this prophecy speaks of a figure who would come before the great and dreadful day of the Lord. Understanding this prophecy requires examining multiple scriptural references and the expectations of Jewish communities during the Second Temple period.
+                </p>
+
+                <h3>The Prophecy in Malachi</h3>
+                <p>
+                    Malachi is the final book of the Hebrew scriptures, and within its pages lies a crucial prophecy about Elijah's return. The prophecy appears in two key passages:
+                </p>
+                
+                <div class="reference">
+                    <strong>Malachi 3:</strong> The prophet announces that God will send a messenger to prepare the way before Him, a figure often interpreted as Elijah returning to restore faith and prepare hearts for divine judgment.
+                </div>
+                
+                <div class="reference">
+                    <strong>Malachi 4:</strong> This passage speaks of a significant day—likely referring to the Day of Judgment or a day of spiritual renewal—when God will strike the earth. The prophecy emphasizes that Elijah will come before this great and dreadful day to turn hearts of fathers to children and children to their fathers.
+                </div>
+                
+                <p>
+                    The event described in these passages points to a transformative moment in history. Many scholars interpret this as either the Day of Judgment itself or a period of renewed faith. Significantly, since this prophecy has not been literally fulfilled through a return of the ancient prophet Elijah, religious traditions have understood it to refer to the coming of Jesus Christ, who was expected to usher in these end times.
+                </p>
+
+                <h3>John the Baptist as Elijah</h3>
+                
+                <h4 style="color: #764ba2; margin-top: 20px;">Jesus Identifies John as Elijah</h4>
+                <p>
+                    In the Gospel of Matthew, Jesus explicitly makes a remarkable connection between John the Baptist and the prophecy of Elijah's return. In <span class="highlight">Matthew 17</span>, Jesus clearly states that Elijah will indeed come, and then directly identifies John the Baptist as fulfilling this role.
+                </p>
+                <p>
+                    This identification is significant because it indicates that Jesus himself was affirming John's role in the fulfillment of Malachi's prophecy. John the Baptist, through his ministry of preparation and baptism, embodied the spirit and function of Elijah—preparing the way for the Lord and calling people to repentance.
+                </p>
+
+                <h4 style="color: #764ba2; margin-top: 20px;">John's Denial in the Gospel of John</h4>
+                <p>
+                    However, there is an interesting discrepancy in the accounts. The three synoptic gospels (Matthew, Mark, and Luke) accept and affirm John the Baptist as Elijah. In contrast, the Gospel of John presents a different account where John the Baptist explicitly denies being Elijah when questioned by Jewish authorities.
+                </p>
+                <p>
+                    This apparent contradiction has been a subject of theological discussion. Some scholars suggest that John the Baptist may have been denying being the literal reincarnation of the ancient prophet Elijah, while Jesus' identification refers to John fulfilling the prophetic role or spirit of Elijah in preparing for the Messiah.
+                </p>
+
+                <h3>Jewish Sectarian Expectations</h3>
+                <p>
+                    To fully understand the context of these prophecies, it is essential to examine the expectations held by Jewish communities during the Second Temple period. According to scholarly research on "Jewish Sectarianism in Second Temple Times," the Jewish people anticipated a complex messianic scenario:
+                </p>
+                
+                <div class="quote-box">
+                    "They believed that the coming age would indeed begin with a great war and punishment, yet they saw the leadership of the people in the hands of two Messianic figures. A priestly Messiah would take precedence and re-establish Jerusalem's sacrificial cult. Along with him, a Davidic Messiah would rule over the re-established temporal kingdom."
+                </div>
+                
+                <p>
+                    This expectation of dual messiahs—a priestly Messiah and a Davidic Messiah—shaped how Jewish communities understood the prophecies of Elijah's return and the coming age. The priestly Messiah would restore religious practice and the sacrificial system in Jerusalem, while the Davidic Messiah would establish the restored kingdom. The figure of Elijah, as the preparer and herald, would announce and facilitate these transformative events.
+                </p>
+
+                <h3>Conclusion</h3>
+                <p>
+                    The prophecy of Elijah's return stands as a bridge connecting the Old Testament expectations with New Testament fulfillment narratives. Through the lens of Malachi's prophecy, Jesus' identification of John the Baptist, and the broader Jewish messianic expectations of the Second Temple period, we see a complex theological framework attempting to explain divine purpose and historical transformation.
+                </p>
+                <p>
+                    Whether understood literally or spiritually, the figure of Elijah represents the divine messenger who prepares hearts and minds for God's kingdom. Understanding this prophecy enriches our comprehension of biblical narrative and the faith traditions built upon these sacred texts.
+                </p>
+            </div>
+        </div>
+
+        <!-- Placeholder articles for other subcategories -->
+        <div id="islam-quran" class="view">
+            <button class="back-button" onclick="showView('islam')">← Back to Islam</button>
+            <div class="article-content">
+                <h2>Quranic Insights</h2>
+                <p>This section will feature in-depth analyses of Quranic verses and their meanings. More articles coming soon.</p>
+            </div>
+        </div>
+
+        <div id="islam-theology" class="view">
+            <button class="back-button" onclick="showView('islam')">← Back to Islam</button>
+            <div class="article-content">
+                <h2>Islamic Theology</h2>
+                <p>Explore fundamental Islamic beliefs and theological concepts. More articles coming soon.</p>
+            </div>
+        </div>
+
+        <div id="islam-history" class="view">
+            <button class="back-button" onclick="showView('islam')">← Back to Islam</button>
+            <div class="article-content">
+                <h2>Islamic History</h2>
+                <p>Discover important historical events in Islamic civilization. More articles coming soon.</p>
+            </div>
+        </div>
+
+        <div id="israel-torah" class="view">
+            <button class="back-button" onclick="showView('israel')">← Back to Israel</button>
+            <div class="article-content">
+                <h2>Torah Studies</h2>
+                <p>Deep dive into Jewish scripture and interpretations. More articles coming soon.</p>
+            </div>
+        </div>
+
+        <div id="israel-tradition" class="view">
+            <button class="back-button" onclick="showView('israel')">← Back to Israel</button>
+            <div class="article-content">
+                <h2>Jewish Traditions</h2>
+                <p>Learn about Jewish customs and cultural heritage. More articles coming soon.</p>
+            </div>
+        </div>
+
+        <div id="israel-history" class="view">
+            <button class="back-button" onclick="showView('israel')">← Back to Israel</button>
+            <div class="article-content">
+                <h2>Historical Significance</h2>
+                <p>Important events and their religious meaning. More articles coming soon.</p>
+            </div>
+        </div>
+
+        <div id="abrahamic-connections" class="view">
+            <button class="back-button" onclick="showView('abrahamic')">← Back to Abrahamic Traditions</button>
+            <div class="article-content">
+                <h2>Shared Beliefs</h2>
+                <p>Common ground between Islam, Christianity, and Judaism. More articles coming soon.</p>
+            </div>
+        </div>
+
+        <div id="abrahamic-figures" class="view">
+            <button class="back-button" onclick="showView('abrahamic')">← Back to Abrahamic Traditions</button>
+            <div class="article-content">
+                <h2>Prophetic Figures</h2>
+                <p>Abraham, Moses, Jesus, and Muhammad in different traditions. More articles coming soon.</p>
+            </div>
+        </div>
+
+        <div id="future-endtimes" class="view">
+            <button class="back-button" onclick="showView('future')">← Back to Future of Religions</button>
+            <div class="article-content">
+                <h2>End Times Prophecies</h2>
+                <p>Explore biblical and Quranic prophecies. More articles coming soon.</p>
+            </div>
+        </div>
+
+        <div id="future-unity" class="view">
+            <button class="back-button" onclick="showView('future')">← Back to Future of Religions</button>
+            <div class="article-content">
+                <h2>Religious Unity</h2>
+                <p>Paths toward interfaith understanding and cooperation. More articles coming soon.</p>
+            </div>
+        </div>
+
+        <div id="future-messianic" class="view">
+            <button class="back-button" onclick="showView('future')">← Back to Future of Religions</button>
+            <div class="article-content">
+                <h2>Messianic Expectations</h2>
+                <p>The awaited saviors across different religious traditions. More articles coming soon.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Religious Articles - Explore, Learn, and Understand. Follow @al.istifham on Instagram for more content.</p>
+    </footer>
+
+    <script>
+        function showView(viewId) {
+            // Hide all views
+            const views = document.querySelectorAll('.view');
+            views.forEach(view => view.classList.remove('active'));
+            
+            // Show selected view
+            document.getElementById(viewId).classList.add('active');
+            
+            // Update active nav button
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => btn.classList.remove('active'));
+            
+            // Set active for main categories
+            const categoryMap = {
+                'home': 'home',
+                'islam': 'islam',
+                'israel': 'israel',
+                'abrahamic': 'abrahamic',
+                'future': 'future'
+            };
+            
+            if (categoryMap[viewId]) {
+                document.querySelector(`button[onclick="showView('${viewId}')"]`).classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
